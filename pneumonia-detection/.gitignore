@@ -22,10 +22,10 @@ build/
 data/
 
 # ── Trained model weights ─────────────────────────────────────────────────────
-model/*.h5
-model/*.keras
-model/*.pb
-model/saved_model/
+models/*.h5
+models/*.keras
+models/*.pb
+models/saved_model/
 
 # ── Logs & artefacts ──────────────────────────────────────────────────────────
 logs/
@@ -33,6 +33,32 @@ logs/
 *.log
 
 env/
+venv/
+.venv/
+ENV/
+.env
+.env.*
+!.env.example
+
+# ── Pixi ──────────────────────────────────────────────────────────────────────
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+
+# ── Frontend ──────────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── IDE & local tooling ────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo

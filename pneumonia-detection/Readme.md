@@ -89,7 +89,10 @@ pneumonia-detection/
 │   └── pneumonia-detection.ipynb   # Full training + evaluation notebook (Kaggle)
 │
 ├── main.py                      # Inference script
-├── pixi.toml                    # Dependency management (Pixi)
+├── backend/
+│   └── app.py                   # FastAPI inference API
+├── frontend/                    # React + TypeScript web interface
+├── pixi.toml                   # Dependency management (Pixi)
 ├── pixi.lock                    # Locked dependency versions
 └── README.md                    # This file
 ```
@@ -353,6 +356,28 @@ if predicted_class_index == 1:
 else:
     print("Normal")
 ```
+
+## Running the web interface
+
+The project also includes a FastAPI backend and a React + TypeScript frontend. Both use the same saved models described above.
+
+1. **Install the environment and frontend dependencies:**
+   ```bash
+   pixi install
+   pixi run frontend-install
+   ```
+
+2. **Start the API in one terminal:**
+   ```bash
+   pixi run api
+   ```
+
+3. **Start the frontend in another terminal:**
+   ```bash
+   pixi run frontend
+   ```
+
+Open [http://localhost:5173](http://localhost:5173), upload a JPEG, PNG, or WebP chest X-ray, and select **Analyze image**. The API is available at [http://localhost:8000/docs](http://localhost:8000/docs).
 
 ---
 
