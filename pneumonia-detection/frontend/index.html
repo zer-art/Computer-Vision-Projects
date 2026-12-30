@@ -1,2 +1,111 @@
-<div id="root"></div>
-<script type="module" src="/src/main.tsx"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clarity — Pneumonia Detection</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <div class="brand">
+          <span class="brand-mark">+</span>
+          <span>Clarity<span class="brand-dot">.</span></span>
+        </div>
+        <div class="nav-meta">
+          <span class="status-dot"></span> Model online
+          <span class="divider"></span> CNN v1.0
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span> AI-ASSISTED SCREENING
+        </div>
+        <h1>Read the image.<br /><em>See the difference.</em></h1>
+        <p class="subtitle">
+          Upload a chest X-ray to get an instant, model-assisted screening
+          result. Built to support clinical judgment, not replace it.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-column">
+          <div class="section-label"><span>01</span> UPLOAD IMAGE</div>
+          <label class="dropzone" id="dropzone">
+            <input
+              id="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <img id="preview-image" alt="Uploaded chest X-ray preview" hidden />
+            <div class="drop-copy" id="drop-copy">
+              <div class="upload-icon">↑</div>
+              <strong>Drop your X-ray here</strong>
+              <span>or click to browse from your device</span>
+              <small>JPG, PNG or WebP · max 10 MB</small>
+            </div>
+          </label>
+
+          <div class="file-row" id="file-row" hidden>
+            <span class="file-icon">▧</span>
+            <span id="file-name"></span>
+            <button type="button" id="reset-btn" aria-label="Remove image">×</button>
+          </div>
+
+          <p class="error" id="error-message" hidden></p>
+
+          <button type="button" class="analyze-button" id="analyze-btn" disabled>
+            <span class="btn-text">Analyze image</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="result-column">
+          <div class="section-label"><span>02</span> SCREENING RESULT</div>
+          <div class="result-card" id="result-card">
+            <div class="empty-result" id="empty-result">
+              <div class="scan-icon">⌁</div>
+              <strong>Your result will appear here</strong>
+              <span>Upload an image to begin the analysis</span>
+            </div>
+
+            <div class="result-content" id="result-content" hidden>
+              <div class="result-badge" id="result-badge">
+                <span class="badge-dot"></span>
+                <span id="result-label"></span>
+              </div>
+              <div class="confidence">
+                <span>MODEL CONFIDENCE</span>
+                <strong id="confidence-value"></strong>
+              </div>
+              <div class="bar"><span id="confidence-bar"></span></div>
+              <div class="probability-row">
+                <span>Normal</span>
+                <span id="prob-normal"></span>
+              </div>
+              <div class="probability-row">
+                <span>Pneumonia</span>
+                <span id="prob-pneumonia"></span>
+              </div>
+              <p class="disclaimer">
+                This is an AI-assisted screening result. Please consult a
+                qualified healthcare professional for diagnosis and treatment
+                decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>CLARITY / PNEUMONIA DETECTION</span>
+        <span>Validation accuracy <b>93.69%</b></span>
+        <span>For research use only</span>
+      </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
